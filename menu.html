@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu & Prices — Aryo Cafe, Herat</title>
+<meta name="description" content="Explore the Aryo Cafe menu: espresso, filter coffee, cold drinks, signature saffron latte, desserts and breakfast in Jebrail, Herat. Order on WhatsApp.">
+<meta name="keywords" content="Aryo Cafe menu, coffee prices Herat, breakfast Herat, cold brew Herat, desserts Herat">
+<link rel="canonical" href="./menu.html">
+<meta name="theme-color" content="#2a1d15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aryo Cafe">
+<meta property="og:title" content="Menu & Prices — Aryo Cafe, Herat">
+<meta property="og:description" content="Coffee, cold drinks, desserts and breakfast — prepared fresh, all day.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:url" content="./menu.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Menu & Prices — Aryo Cafe, Herat">
+<meta name="twitter:description" content="Coffee, cold drinks, desserts and breakfast at Aryo Cafe.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=1200&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body data-page="menu" class="bg-white text-[--espresso]">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="bg-[--cream]">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-24 text-center">
+      <p class="reveal text-[11px] uppercase tracking-brand text-[--caramel]" data-i18n="nav.menu"></p>
+      <h1 class="reveal mt-5 font-display text-4xl sm:text-5xl font-semibold" data-i18n="menu.hero.title"></h1>
+      <p class="reveal mt-5 mx-auto max-w-xl text-[--mocha]" data-delay="80" data-i18n="menu.hero.text"></p>
+    </div>
+  </section>
+
+  <!-- Category filter rail -->
+  <div class="sticky top-[74px] z-40 bg-white/90 backdrop-blur border-b border-[--line]">
+    <div id="menu-filters" class="mx-auto max-w-7xl px-5 sm:px-8 py-4 flex gap-3 overflow-x-auto no-scrollbar" role="tablist" aria-label="Menu categories"></div>
+  </div>
+
+  <section class="mx-auto max-w-7xl px-5 sm:px-8 py-14 lg:py-20" aria-label="Menu items">
+    <div id="menu-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <div class="mt-12 text-center">
+      <button type="button" id="menu-more" class="inline-flex items-center rounded-full border border-[--espresso] px-7 py-3.5 text-sm font-medium hover:bg-[--espresso] hover:text-white transition"></button>
+      <p class="mt-6 text-xs text-[--mocha]" data-i18n="menu.note"></p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="site-cart"></div>
+<script src="assets/menu-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Aryo Cafe — custom styles
+   Tailwind (CDN) handles utilities; this file holds the brand layer:
+   fonts, tokens, reveal animations, and small component classes.
+   ========================================================================== */
+
+:root {
+  --cream: #faf7f2;
+  --sand: #f0e9df;
+  --espresso: #000000;
+  --mocha: #6b4b32;
+  --caramel: #b98b57;
+  --line: rgba(42, 29, 21, 0.08);
+  --shadow-soft: 0 18px 50px -24px rgba(42, 29, 21, 0.28);
+  --shadow-card: 0 10px 30px -18px rgba(42, 29, 21, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background: #ffffff;
+  color: var(--espresso);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Farsi / Dari typography + direction ---------------------------------- */
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", "Poppins", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .tracking-brand {
+  letter-spacing: 0 !important;
+}
+
+.font-display {
+  font-family: "Poppins", serif;
+  letter-spacing: -0.03em;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: "Vazirmatn", sans-serif;
+  letter-spacing: 0;
+}
+
+.tracking-brand {
+  letter-spacing: 0.32em;
+}
+
+/* Reveal on scroll (IntersectionObserver) ------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Image placeholder shimmer --------------------------------------------- */
+.img-frame {
+  background: linear-gradient(100deg, #f2ece4 30%, #e7ddd1 50%, #f2ece4 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.img-frame.is-loaded {
+  animation: none;
+  background: var(--sand);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+.img-frame img {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.img-frame img.is-loaded {
+  opacity: 1;
+}
+
+/* Small components ------------------------------------------------------ */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 0;
+  background: var(--caramel);
+  transition: width 0.35s ease;
+}
+
+.link-underline:hover::after,
+.link-underline[aria-current="page"]::after {
+  width: 100%;
+}
+
+.card-hover {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.zoom-media img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zoom-media:hover img {
+  transform: scale(1.06);
+}
+
+/* Hide scrollbar on the category filter rail */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus visibility (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
